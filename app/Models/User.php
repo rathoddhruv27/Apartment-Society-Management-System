@@ -11,11 +11,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Passport\HasApiTokens;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable, HasRolesAndPermissions;
+    use HasFactory, Notifiable, HasRolesAndPermissions, HasApiTokens;
 
     /**
      * The attributes that are mass assignable.
@@ -31,6 +32,15 @@ class User extends Authenticatable
         'avatar',
         'password',
         'status',
+        'profile_image',
+        'custom_instructions_about',
+        'custom_instructions_respond',
+        'custom_instructions_enabled',
+        'gemini_api_key',
+        'openai_api_key',
+        'groq_api_key',
+        'deepseek_api_key',
+        'anthropic_api_key',
     ];
 
     /**
@@ -60,6 +70,11 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'gemini_api_key',
+        'openai_api_key',
+        'groq_api_key',
+        'deepseek_api_key',
+        'anthropic_api_key',
     ];
 
     /**
@@ -72,6 +87,12 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'custom_instructions_enabled' => 'boolean',
+            'gemini_api_key' => 'encrypted',
+            'openai_api_key' => 'encrypted',
+            'groq_api_key' => 'encrypted',
+            'deepseek_api_key' => 'encrypted',
+            'anthropic_api_key' => 'encrypted',
         ];
     }
 
@@ -125,5 +146,10 @@ class User extends Authenticatable
     public function emergencyContacts(): HasMany
     {
         return $this->hasMany(EmergencyContact::class);
+    }
+
+    public function agents(): HasMany
+    {
+        return $this->hasMany(Agent::class);
     }
 }

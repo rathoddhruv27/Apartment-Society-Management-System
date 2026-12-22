@@ -40,6 +40,7 @@
     </script>
     <!-- Global Stylesheet -->
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    @yield('styles')
 </head>
 <body class="bg-slate-50 font-sans antialiased text-slate-800" x-data="{ sidebarOpen: false }">
 
@@ -65,6 +66,12 @@
     </div>
 
     @stack('modals')
+    @auth
+        @if(!request()->routeIs('ai.*'))
+            @include('partials.ai-bot')
+        @endif
+    @endauth
+    @yield('scripts')
 
 </body>
 </html>

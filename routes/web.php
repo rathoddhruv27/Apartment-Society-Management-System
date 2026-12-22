@@ -8,6 +8,7 @@ use App\Http\Controllers\RolePermissionController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\VisitorController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\AgentController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -35,6 +36,19 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password.update');
+
+    // AI Assistant module
+    Route::prefix('ai')->name('ai.')->group(function () {
+        // The assistant is exposed through the floating ASMS widget, not as a separate page.
+        Route::get('/', fn () => redirect()->route('dashboard'))->name('agent');
+        Route::get('/conversation/{id}', fn () => redirect()->route('dashboard'))->name('conversation');
+        Route::post('/ask', [AgentController::class, 'ask'])->name('ask');
+        Route::post('/stop', [AgentController::class, 'stop'])->name('stop');
+        Route::get('/history', [AgentController::class, 'history'])->name('history');
+        Route::get('/history/prompts', [AgentController::class, 'prompts'])->name('prompts');
+        Route::patch('/history/{id}', [AgentController::class, 'renameHistory'])->name('history.rename');
+        Route::delete('/history/{id}', [AgentController::class, 'deleteHistory'])->name('history.delete');
+    });
 
     // Role-aware Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
