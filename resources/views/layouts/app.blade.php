@@ -41,7 +41,7 @@
     <!-- Global Stylesheet -->
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
-<body class="bg-slate-50 font-sans antialiased text-slate-800" x-data="{ sidebarOpen: false }">
+<body class="bg-slate-50 font-sans antialiased text-slate-800" x-data="{ sidebarOpen: false, sidebarCollapsed: false }">
 
     <div class="flex min-h-screen">
         
@@ -49,7 +49,7 @@
         @include('partials.sidebar')
 
         <!-- Main Content Area -->
-        <div class="flex-1 flex flex-col min-w-0 bg-slate-50/50 md:pl-72 w-full">
+        <div class="flex-1 flex flex-col min-w-0 bg-slate-50/50 w-full transition-[padding] duration-300" :class="sidebarCollapsed ? 'md:pl-20' : 'md:pl-72'">
             {{-- Top Header (partials/header.blade.php) --}}
             @include('partials.header')
 

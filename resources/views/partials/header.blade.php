@@ -5,6 +5,15 @@
 
 <header class="h-16 glass-header sticky top-0 flex items-center justify-between px-4 sm:px-6 z-30 shrink-0">
     <div class="flex items-center space-x-3">
+        {{-- Desktop Sidebar Collapse Toggle --}}
+        <button @click="sidebarCollapsed = !sidebarCollapsed" class="hidden md:inline-flex p-2 -ml-2 rounded-xl text-slate-500 hover:bg-violet-50 hover:text-violet-700 transition focus:outline-none" :aria-label="sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'" :title="sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'">
+            <svg x-show="!sidebarCollapsed" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h10M4 18h16" />
+            </svg>
+            <svg x-show="sidebarCollapsed" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" style="display:none">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M10 12h10M4 18h16" />
+            </svg>
+        </button>
         {{-- Mobile Hamburger Button --}}
         <button @click="sidebarOpen = true" class="md:hidden p-2 -ml-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
