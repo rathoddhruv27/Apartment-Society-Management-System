@@ -11,12 +11,12 @@
     <!-- Global Stylesheet -->
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
-<body class="min-h-screen bg-gradient-to-br from-slate-100 via-indigo-50/40 to-slate-200 flex items-center justify-center p-4 md:p-8">
+<body class="login-page min-h-screen bg-gradient-to-br from-slate-100 via-indigo-50/40 to-slate-200 flex items-center justify-center p-4 md:p-8">
 
-    <div class="w-full max-w-6xl bg-white rounded-3xl shadow-2xl shadow-slate-300/60 border border-slate-200/80 overflow-hidden grid grid-cols-1 lg:grid-cols-12 lg:min-h-[640px]">
+    <div class="w-full max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl shadow-slate-300/60 border border-slate-200/80 overflow-hidden grid grid-cols-1 xl:grid-cols-12 xl:min-h-[640px]">
         
         <!-- Left Side: Professional Society Showcase Banner -->
-        <div class="lg:col-span-5 relative flex flex-col justify-between p-6 lg:p-8 bg-slate-900 text-white overflow-hidden min-h-[400px] lg:min-h-0">
+        <div class="xl:col-span-5 relative flex flex-col justify-between p-6 lg:p-8 bg-slate-900 text-white overflow-hidden min-h-[360px] sm:min-h-[400px] xl:min-h-0">
             <!-- Background Image with Soft Gradient Overlay -->
             <img src="{{ asset('images/society_complex.png') }}" alt="Residential Society Complex" class="absolute inset-0 w-full h-full object-cover object-center transform scale-105 transition duration-1000 hover:scale-100">
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/60 to-slate-900/30"></div>
@@ -40,7 +40,7 @@
                     <p class="text-xs text-slate-200 leading-relaxed">Streamlined operations, seamless visitor check-in, maintenance request tracking, and robust role-based access control.</p>
                 </div>
 
-                <div class="grid grid-cols-3 gap-3 text-center">
+                <div class="login-showcase-stats grid grid-cols-3 gap-3 text-center">
                     <div class="bg-white/10 backdrop-blur-md border border-white/15 p-3 rounded-xl">
                         <p class="text-lg font-bold text-white">100%</p>
                         <p class="text-[10px] text-slate-300 uppercase font-semibold">Secure</p>
@@ -58,12 +58,12 @@
         </div>
 
         <!-- Right Side: Login Form & Role Shortcuts -->
-        <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center bg-white space-y-6">
+        <div class="xl:col-span-7 p-6 sm:p-10 flex flex-col justify-center bg-white space-y-6">
             
             <div>
                 <div class="mb-6">
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Sign in to your account</h2>
-                    <p class="text-sm text-slate-500 mt-1">Select a role or enter your credentials below to access your portal.</p>
+                    <p class="text-sm text-slate-500 mt-1">Enter your organization email and password to securely access the portal.</p>
                 </div>
 
                 @if ($errors->any())
@@ -94,7 +94,7 @@
                     <div>
                         <div class="flex items-center justify-between mb-1.5">
                             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Password</label>
-                            <span class="text-xs text-indigo-600 hover:underline cursor-pointer font-medium">Forgot?</span>
+                            <span class="text-[11px] text-slate-400 font-medium">Keep your credentials private</span>
                         </div>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -125,69 +125,12 @@
                     </button>
                 </form>
 
-                <!-- Quick Test Roles Section -->
-                <div class="mt-8 pt-6 border-t border-slate-100">
-                    <div class="flex items-center justify-between mb-3">
-                        <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider">Demo Quick Access Roles</h3>
-                        <span class="text-[11px] text-slate-400 font-medium">Click to fill</span>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-2.5">
-                        <!-- Master Admin -->
-                        <button type="button" onclick="fillForm('masteradmin@asms.com')" 
-                            class="p-3 rounded-xl bg-purple-50/70 border border-purple-200/80 hover:bg-purple-100/90 text-left transition duration-150 group">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold text-purple-900 flex items-center space-x-1">
-                                    <span>Master Admin</span>
-                                </span>
-                                <span class="text-[10px] text-purple-600 font-bold opacity-0 group-hover:opacity-100 transition">Fill →</span>
-                            </div>
-                            <p class="text-[11px] text-purple-700/80 mt-1 truncate">Full System & Permissions</p>
-                        </button>
-
-                        <!-- Society Admin -->
-                        <button type="button" onclick="fillForm('admin@asms.com')" 
-                            class="p-3 rounded-xl bg-blue-50/70 border border-blue-200/80 hover:bg-blue-100/90 text-left transition duration-150 group">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold text-blue-900 flex items-center space-x-1">
-                                    <span>Society Admin</span>
-                                </span>
-                                <span class="text-[10px] text-blue-600 font-bold opacity-0 group-hover:opacity-100 transition">Fill →</span>
-                            </div>
-                            <p class="text-[11px] text-blue-700/80 mt-1 truncate">Society Users & Data</p>
-                        </button>
-
-                        <!-- Resident User -->
-                        <button type="button" onclick="fillForm('user@asms.com')" 
-                            class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200/80 hover:bg-emerald-100/90 text-left transition duration-150 group">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold text-emerald-900 flex items-center space-x-1">
-                                    <span>Resident User</span>
-                                </span>
-                                <span class="text-[10px] text-emerald-600 font-bold opacity-0 group-hover:opacity-100 transition">Fill →</span>
-                            </div>
-                            <p class="text-[11px] text-emerald-700/80 mt-1 truncate">Complaints & Invites</p>
-                        </button>
-
-                        <!-- Security Guard -->
-                        <button type="button" onclick="fillForm('guard@asms.com')" 
-                            class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 hover:bg-amber-100/90 text-left transition duration-150 group">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold text-amber-900 flex items-center space-x-1">
-                                    <span>Security Guard</span>
-                                </span>
-                                <span class="text-[10px] text-amber-600 font-bold opacity-0 group-hover:opacity-100 transition">Fill →</span>
-                            </div>
-                            <p class="text-[11px] text-amber-700/80 mt-1 truncate">Visitor Logs & Check-in</p>
-                        </button>
-                    </div>
-                </div>
             </div>
 
             <!-- Footer Note -->
-            <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+            <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-400">
                 <span>Apartment Society Management System &copy; 2026</span>
-                <span>Default Pass: <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-700 font-mono font-semibold">password</code></span>
+                <span>Need access? Contact your society administrator.</span>
             </div>
 
         </div>
@@ -195,11 +138,6 @@
     </div>
 
     <script>
-        function fillForm(email) {
-            document.getElementById('email').value = email;
-            document.getElementById('password').value = 'password';
-        }
-
         function togglePassword() {
             const passwordInput = document.getElementById('password');
             const eyeIcon = document.getElementById('eye-icon');

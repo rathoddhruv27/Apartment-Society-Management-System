@@ -5,7 +5,7 @@
 @section('content')
 <div class="space-y-6">
 
-    <div class="flex items-center justify-between">
+    <div class="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
             <h2 class="text-xl font-bold text-slate-900">Society Complaints & Service Requests</h2>
             <p class="text-xs text-slate-500">File issues or track resolution progress across society maintenance departments.</p>

@@ -5,7 +5,7 @@
 @section('content')
 <div class="space-y-6">
 
-    <div class="flex items-center justify-between">
+    <div class="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
             <h2 class="text-xl font-bold text-slate-900">System Roles & Permission Matrix</h2>
             <p class="text-xs text-slate-500">Configure role-based access control and module-level permissions.</p>

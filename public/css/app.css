@@ -135,6 +135,7 @@ body {
     color: var(--asms-ink);
     background: var(--asms-bg);
     letter-spacing: -0.01em;
+    overflow-x: hidden;
 }
 
 body::before {
@@ -148,6 +149,7 @@ body::before {
 }
 
 body > .flex { position: relative; z-index: 1; }
+.login-page::before { display: none; }
 
 ::selection { background: #ddd6fe; color: #2e1065; }
 
@@ -214,7 +216,14 @@ aside nav a[style]::after { content: ''; position: absolute; right: .65rem; widt
 .modal-overlay { background: rgba(15, 23, 42, .52); backdrop-filter: blur(7px); }
 .modal-container { background: #fff; border: 1px solid rgba(255,255,255,.8); box-shadow: 0 24px 70px rgba(20,33,61,.22); border-radius: 1.25rem; }
 
-@media (max-width: 767px) {
+@media (max-width: 1279px) {
     main { padding: 1rem !important; }
     .glass-panel { box-shadow: 20px 0 45px rgba(20, 33, 61, .16); }
+}
+
+@media (max-width: 640px) {
+    main .group { align-items: flex-start; }
+    main .group > div:first-child { min-width: 0; flex: 1 1 100%; }
+    main .group > span, main .group > div:last-child { margin-left: auto; }
+    .login-showcase-stats { grid-template-columns: 1fr; }
 }

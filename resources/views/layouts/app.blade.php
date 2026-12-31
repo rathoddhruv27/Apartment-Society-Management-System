@@ -50,7 +50,7 @@
         @include('partials.sidebar')
 
         <!-- Main Content Area -->
-        <div class="flex-1 flex flex-col min-w-0 bg-slate-50/50 w-full transition-[padding] duration-300" :class="sidebarCollapsed ? 'md:pl-20' : 'md:pl-72'">
+        <div class="flex-1 flex flex-col min-w-0 bg-slate-50/50 w-full transition-[padding] duration-300" :class="sidebarCollapsed ? 'xl:pl-20' : 'xl:pl-72'">
             {{-- Top Header (partials/header.blade.php) --}}
             @include('partials.header')
 

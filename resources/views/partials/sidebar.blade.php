@@ -4,10 +4,10 @@
      ============================================= --}}
 
 {{-- Mobile Sidebar Overlay --}}
-<div x-show="sidebarOpen" class="fixed inset-0 z-40 bg-slate-900/50 md:hidden" @click="sidebarOpen = false" x-transition.opacity style="display: none;"></div>
+<div x-show="sidebarOpen" class="fixed inset-0 z-40 bg-slate-900/50 xl:hidden" @click="sidebarOpen = false" x-transition.opacity style="display: none;"></div>
 
 {{-- Sidebar Navigation --}}
-<aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'" :style="sidebarCollapsed ? 'width: 5rem' : ''" class="fixed inset-y-0 left-0 z-50 w-72 glass-panel flex flex-col transition-all duration-300 md:translate-x-0">
+<aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'" :style="sidebarCollapsed ? 'width: 5rem' : ''" class="fixed inset-y-0 left-0 z-50 w-72 glass-panel flex flex-col transition-all duration-300 xl:translate-x-0">
 
     {{-- App Brand Header --}}
     <div class="h-16 px-6 flex items-center justify-between">

@@ -6,6 +6,7 @@ use App\Models\Role;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class UserSeeder extends Seeder
 {
@@ -20,45 +21,27 @@ class UserSeeder extends Seeder
         $guardRole = Role::where('slug', 'security-guard')->first();
 
         $users = [
-            [
-                'name' => 'Master Administrator',
-                'email' => 'masteradmin@asms.com',
-                'phone' => '+19990000001',
-                'password' => Hash::make('password'),
-                'role_id' => $masterRole?->id,
-                'status' => 'active',
-            ],
-            [
-                'name' => 'Society Admin',
-                'email' => 'admin@asms.com',
-                'phone' => '+19990000002',
-                'password' => Hash::make('password'),
-                'role_id' => $adminRole?->id,
-                'status' => 'active',
-            ],
-            [
-                'name' => 'John Resident',
-                'email' => 'user@asms.com',
-                'phone' => '+19990000003',
-                'password' => Hash::make('password'),
-                'role_id' => $userRole?->id,
-                'status' => 'active',
-            ],
-            [
-                'name' => 'Gate Officer Alex',
-                'email' => 'guard@asms.com',
-                'phone' => '+19990000004',
-                'password' => Hash::make('password'),
-                'role_id' => $guardRole?->id,
-                'status' => 'active',
-            ],
+            ['name' => 'Master Administrator', 'role' => $masterRole],
+            ['name' => 'Society Admin', 'role' => $adminRole],
+            ['name' => 'Resident Member', 'role' => $userRole],
+            ['name' => 'Gate Officer', 'role' => $guardRole],
         ];
 
         foreach ($users as $userData) {
-            User::updateOrCreate(
-                ['email' => $userData['email']],
-                $userData
-            );
+            if (!$userData['role']) {
+                continue;
+            }
+
+            $user = User::firstOrNew(['role_id' => $userData['role']->id]);
+            $user->name = $userData['name'];
+            $user->status = 'active';
+
+            if (!$user->exists) {
+                $user->email = Str::lower(Str::random(16)) . '@example.invalid';
+                $user->password = Hash::make(Str::random(64));
+            }
+
+            $user->save();
         }
     }
 }
